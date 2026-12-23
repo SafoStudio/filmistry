@@ -1,4 +1,8 @@
 .trailer-bar {
+  --trailer-ink: #969696;
+  --trailer-base: #101010;
+  --trailer-surface: #1c1c1c;
+  --trailer-edge: #363636;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,141 +11,174 @@
   position: relative;
 }
 
-.trailer-bar__title {
-  margin: 0 0 16px;
-  font-size: clamp(16px, 2vw, 22px);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--color-accent);
-  text-align: center;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-}
-
 .trailer-bar__container {
   width: 100%;
   max-width: min(1020px, 100%);
+}
+
+.trailer-bar__film {
+  --rail-height: clamp(18px, 2.2vw, 25px);
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--rail-height);
+  border: 1px solid var(--trailer-edge);
+  background-color: var(--trailer-base);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
   overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: var(--rail-height);
+    background: linear-gradient(
+      to bottom,
+      #3a3a3a,
+      #2b2b2b 12%,
+      #222222 58%,
+      #292929 92%,
+      #353535
+    );
+    mask: url('/img/trailer-film-rail.svg?v=3') center / auto 100% repeat-x;
+    mask-mode: alpha;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+    transform: scaleY(-1);
+  }
 }
 
 .trailer-bar__slides {
   display: flex;
   width: 100%;
-  transition: opacity 0.25s ease;
-
-  &--fading {
-    opacity: 0.3;
-  }
+  gap: clamp(5px, 0.9vw, 10px);
+  padding-inline: clamp(5px, 0.9vw, 10px);
+  background: var(--trailer-surface);
 }
 
 .trailer-bar__slide {
   flex: 1 1 0;
   min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-
-.trailer-bar__overlay {
-  position: relative;
-  width: 100%;
-  cursor: pointer;
-  border-radius: 8px;
-}
-
-.trailer-bar__box {
-  width: 100%;
-  aspect-ratio: 318 / 260;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  background-image: url('/img/kadr.png');
-  background-size: 100% 96%;
-  background-position: center;
-  background-blend-mode: multiply;
-  background-repeat: no-repeat;
 }
 
 .trailer-bar__frame {
   position: relative;
-  width: 96%;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
-  overflow: hidden;
   display: block;
-  background-color: #1a1a1d;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--trailer-base);
+  border-radius: 3px;
+  background: var(--trailer-base);
+  box-shadow: 0 0 0 1px var(--trailer-edge);
+  color: #b8b8b8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--trailer-ink);
+    outline-offset: -3px;
+  }
 }
 
 .trailer-bar__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 8px;
   display: block;
-  box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.45),
-    0 10px 22px rgba(0, 0, 0, 0.3),
-    inset 0 0 12px rgba(0, 0, 0, 0.25);
-  transition: box-shadow 0.35s ease;
+  filter: grayscale(1) contrast(0.98) brightness(0.82);
+  transition: opacity 0.25s ease, filter 0.35s ease;
 }
 
-.trailer-bar__frame:hover .trailer-bar__img {
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.55),
-    0 14px 30px rgba(0, 0, 0, 0.4),
-    inset 0 0 14px rgba(0, 0, 0, 0.3);
+.trailer-bar__frame:hover .trailer-bar__img,
+.trailer-bar__frame:focus-visible .trailer-bar__img {
+  filter: grayscale(1) contrast(1) brightness(0.94);
 }
 
 .trailer-bar__dim {
   position: absolute;
   inset: 0;
-  background-color: rgba(5, 5, 5, 0.5);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.08) 0%,
+    transparent 45%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
   pointer-events: none;
-  border-radius: 8px;
-}
-
-.trailer-bar__frame:hover .trailer-bar__dim {
-  opacity: 1;
 }
 
 .trailer-bar__name {
   position: absolute;
-  width: 80%;
-  left: 2%;
-  bottom: 16%;
-  color: bisque;
-  background: linear-gradient(to right, #111111, rgba(17, 17, 17, 0));
-  padding: 4px 8px;
-  border-bottom-left-radius: 8px;
-  font-size: clamp(12px, 2vw, 16px);
-  font-weight: 400;
-  text-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.7),
-    0 0 8px rgba(0, 0, 0, 0.4);
-  margin: 0;
+  inset: auto 0 0;
+  padding: clamp(8px, 1.25vw, 14px);
+  font-size: clamp(12px, 1.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px #000;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: opacity 0.25s ease;
   pointer-events: none;
-  z-index: 2;
 }
 
 .trailer-bar__play {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 58px);
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  width: clamp(48px, 12vw, 80px);
-  height: clamp(48px, 12vw, 80px);
-  background: url('/img/play.png') no-repeat center center;
-  background-size: contain;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: rgba(16, 16, 16, 0.76);
+  border: 1px solid #626262;
+  border-radius: 50%;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+  color: var(--trailer-ink);
+  opacity: 0.75;
+  transition:
+    opacity 0.25s ease,
+    background-color 0.25s ease;
   pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
 
-.trailer-bar__frame:hover .trailer-bar__play {
+.trailer-bar__frame:hover .trailer-bar__play,
+.trailer-bar__frame:focus-visible .trailer-bar__play {
   opacity: 1;
+  background-color: #292929;
+}
+
+.trailer-bar__slides--fading {
+  .trailer-bar__img,
+  .trailer-bar__name,
+  .trailer-bar__play {
+    opacity: 0.25;
+  }
+}
+
+// Keep server-rendered frames aligned with the responsive carousel before hydration.
+@media (max-width: 999px) {
+  .trailer-bar__slide:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .trailer-bar__slide:nth-child(n + 2) {
+    display: none;
+  }
 }
 
 .trailer-bar__nav {
@@ -154,18 +191,14 @@
 .trailer-bar__btn {
   width: clamp(80px, 20vw, 100px);
   padding: 6px 10px;
-  border: none;
+  border: 1px solid var(--trailer-edge);
   border-radius: 0;
-  color: var(--btn-color);
+  color: var(--trailer-ink);
   font-family: 'Anta', sans-serif;
-  background: linear-gradient(
-    to bottom,
-    var(--btn-gradient-top),
-    var(--btn-gradient-bottom)
-  );
+  background: var(--trailer-surface);
   box-shadow:
-    inset 0 1px 2px var(--btn-shadow-top),
-    inset 0 -2px 4px var(--btn-shadow-bottom);
+    inset 0 1px 2px rgba(255, 255, 255, 0.04),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   transition:
     background 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
@@ -184,9 +217,11 @@
   }
 
   &:hover:not(:disabled) {
-    box-shadow:
-      inset 0 2px 4px var(--btn-shadow-top-hover),
-      inset 0 -1px 2px var(--btn-shadow-bottom-hover);
+    background-color: #292929;
+  }
+
+  &:focus-visible {
+    outline-color: var(--trailer-ink);
   }
 
   &:disabled {
@@ -208,8 +243,12 @@
 }
 
 @keyframes trailerBarIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .trailer-bar__modal-content {
@@ -246,7 +285,9 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     background: rgba(255, 255, 255, 0.3);
@@ -255,9 +296,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trailer-bar__slides,
   .trailer-bar__img,
-  .trailer-bar__dim,
+  .trailer-bar__name,
   .trailer-bar__play,
   .trailer-bar__btn,
   .trailer-bar__modal,

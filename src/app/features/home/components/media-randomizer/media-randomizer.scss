@@ -43,6 +43,8 @@ $poster-title-text-color: bisque;
 .poster {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 8px;
   border: 2px solid $poster-border-color;
   filter: grayscale(100%);

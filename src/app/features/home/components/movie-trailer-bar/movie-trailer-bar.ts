@@ -29,7 +29,7 @@ export class MovieTrailerBar implements OnDestroy {
   items = input.required<TrendingItem[]>();
   private destroyRef = inject(DestroyRef);
   currentIndex = signal(0);
-  visibleCount = signal(1);
+  visibleCount = signal(3);
   isFading = signal(false);
 
   trailerUrl = signal<SafeResourceUrl | null>(null);
