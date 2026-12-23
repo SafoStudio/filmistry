@@ -44,6 +44,7 @@ export class Header {
   private router = inject(Router);
 
   menuOpen = signal(false);
+  searchOpen = signal(false);
   hidden = signal(false);
   activeMegaMenu = signal<MenuSection>(null);
 
@@ -230,6 +231,11 @@ export class Header {
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
+  }
+
+  onSearchOpenChange(open: boolean): void {
+    this.searchOpen.set(open);
+    if (open) this.closeMenu();
   }
 
   closeMenu(): void {

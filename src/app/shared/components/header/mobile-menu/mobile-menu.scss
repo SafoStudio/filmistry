@@ -7,7 +7,9 @@
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 
   &--open {
     opacity: 1;
@@ -49,11 +51,21 @@
 }
 
 .mobile-menu__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 20px;
   font-weight: 700;
   color: var(--color-accent);
   text-decoration: none;
   letter-spacing: 0.5px;
+
+  img {
+    display: block;
+    border-radius: 3px;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
 }
 
 .mobile-menu__close {
@@ -68,7 +80,9 @@
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 
   &:hover {
     color: var(--color-accent);
@@ -168,7 +182,9 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 
   &:hover {
     background: rgba(255, 255, 255, 0.04);

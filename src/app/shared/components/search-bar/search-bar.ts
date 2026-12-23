@@ -1,14 +1,17 @@
 import {
   Component,
+  Injector,
+  afterNextRender,
   inject,
+  output,
   signal,
   ElementRef,
   viewChild,
   HostListener,
   OnDestroy,
 } from '@angular/core';
-import { Router } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError } from 'rxjs';
+import { NavigationStart, Router } from '@angular/router';
+import { Subject, timer, distinctUntilChanged, switchMap, of, catchError, filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SearchService } from '@core/services/search.service';
 import { SearchResult } from '@core/models/search.model';
@@ -23,13 +26,15 @@ import { Icon } from '../icon/icon';
 export class SearchBar implements OnDestroy {
   private searchService = inject(SearchService);
   private router = inject(Router);
+  private injector = inject(Injector);
 
   isOpen = signal(false);
+  openChange = output<boolean>();
   query = signal('');
-  results = signal<SearchResult[]>([]);
   isLoading = signal(false);
 
   private inputRef = viewChild<ElementRef<HTMLInputElement>>('input');
+  private toggleRef = viewChild<ElementRef<HTMLButtonElement>>('toggleButton');
   private containerRef = viewChild<ElementRef<HTMLDivElement>>('container');
 
   private readonly search$ = new Subject<string>();
@@ -45,17 +50,27 @@ export class SearchBar implements OnDestroy {
   hasResults = signal(false);
 
   constructor() {
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationStart),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.close());
+
     this.search$
       .pipe(
-        debounceTime(300),
         distinctUntilChanged(),
         switchMap((q) => {
           if (q.length < 2) {
             this.resetResults();
             return of(null);
           }
+          this.resetResults();
           this.isLoading.set(true);
-          return this.searchService.searchMulti(q, 1).pipe(catchError(() => of(null)));
+          return timer(300).pipe(
+            switchMap(() => this.searchService.searchMulti(q, 1)),
+            catchError(() => of(null)),
+          );
         }),
         takeUntilDestroyed(),
       )
@@ -88,18 +103,26 @@ export class SearchBar implements OnDestroy {
   }
 
   toggle(): void {
-    this.isOpen.update((v) => !v);
     if (this.isOpen()) {
-      setTimeout(() => this.inputRef()?.nativeElement.focus());
-    } else {
-      this.close();
+      this.close(true);
+      return;
     }
+    this.isOpen.set(true);
+    this.openChange.emit(true);
+    afterNextRender(() => this.inputRef()?.nativeElement.focus(), { injector: this.injector });
   }
 
-  close(): void {
+  close(restoreFocus = false): void {
+    if (!this.isOpen()) return;
     this.isOpen.set(false);
+    this.openChange.emit(false);
     this.query.set('');
+    this.search$.next('');
+    this.isLoading.set(false);
     this.resetResults();
+    if (restoreFocus) {
+      afterNextRender(() => this.toggleRef()?.nativeElement.focus(), { injector: this.injector });
+    }
   }
 
   onInput(event: Event): void {
@@ -136,15 +159,15 @@ export class SearchBar implements OnDestroy {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const container = this.containerRef()?.nativeElement;
-    if (!container) return;
-    if (!container.contains(event.target as Node)) {
+    if (!container || !this.isOpen()) return;
+    if (!event.composedPath().includes(container)) {
       this.close();
     }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    this.close();
+    this.close(true);
   }
 
   private resetResults(): void {

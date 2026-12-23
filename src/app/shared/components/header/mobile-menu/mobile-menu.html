@@ -1,26 +1,11 @@
-<div
-  class="mobile-menu"
-  [class.mobile-menu--open]="open()"
-  (click)="onClose()"
->
-  <aside
-    class="mobile-menu__panel"
-    (click)="$event.stopPropagation()"
-  >
+<div class="mobile-menu" [class.mobile-menu--open]="open()" (click)="onClose()">
+  <aside class="mobile-menu__panel" (click)="$event.stopPropagation()">
     <div class="mobile-menu__header">
-      <a
-        class="mobile-menu__logo"
-        routerLink="/"
-        (click)="onClose()"
-      >
-        Filmistry
+      <a class="mobile-menu__logo" routerLink="/" (click)="onClose()">
+        <img src="/img/logo.jpg" width="32" height="23" alt="" />
+        <span>Filmistry</span>
       </a>
-      <button
-        type="button"
-        class="mobile-menu__close"
-        (click)="onClose()"
-        aria-label="Close menu"
-      >
+      <button type="button" class="mobile-menu__close" (click)="onClose()" aria-label="Close menu">
         <app-icon name="close" [size]="22" />
       </button>
     </div>

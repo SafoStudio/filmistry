@@ -1,7 +1,8 @@
 <header
   class="header"
-  [class.header--hidden]="hidden() && !menuOpen()"
+  [class.header--hidden]="hidden() && !menuOpen() && !searchOpen()"
   [class.header--menu-open]="menuOpen()"
+  [class.header--search-open]="searchOpen()"
 >
   <div class="header__inner">
     <button
@@ -16,7 +17,10 @@
       <span class="header__burger-line"></span>
     </button>
 
-    <a class="header__logo" routerLink="/" (click)="closeMenu()">Filmistry</a>
+    <a class="header__logo" routerLink="/" (click)="closeMenu()" aria-label="Filmistry home">
+      <img class="header__logo-image" src="/img/logo.jpg" alt="" width="40" height="28" />
+      <span class="header__logo-name">Filmistry</span>
+    </a>
 
     <nav class="header__nav" [class.header__nav--open]="menuOpen()">
       <a
@@ -213,15 +217,12 @@
       </a>
     </nav>
 
+    <app-search-bar class="header__search" (openChange)="onSearchOpenChange($event)" />
+
     <div class="header__actions">
-      <app-search-bar class="header__search" />
       <app-theme-toggle />
     </div>
   </div>
 
-  <app-mobile-menu
-    [open]="menuOpen()"
-    [sections]="mobileSections"
-    (close)="closeMenu()"
-  />
+  <app-mobile-menu [open]="menuOpen()" [sections]="mobileSections" (close)="closeMenu()" />
 </header>
