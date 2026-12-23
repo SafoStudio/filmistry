@@ -1,6 +1,6 @@
-import { Component, inject, input, signal, effect } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MediaService, MediaType } from '@core/services/media.service';
+import { MediaType } from '@core/services/media.service';
 import { CastMember } from '@core/models/media-credits.model';
 import { CarouselComponent } from '@shared/components/carousel/carousel';
 
@@ -11,27 +11,9 @@ import { CarouselComponent } from '@shared/components/carousel/carousel';
   styleUrl: './cast-section.scss',
 })
 export class CastSection {
-  private mediaService = inject(MediaService);
-
   id = input.required<string>();
   mediaType = input.required<MediaType>();
 
-  cast = signal<CastMember[]>([]);
-  loading = signal(true);
-
-  constructor() {
-    effect(() => {
-      const itemId = this.id();
-      const type = this.mediaType();
-      if (itemId && type) {
-        this.mediaService.getCredits(type, itemId).subscribe({
-          next: (data) => {
-            this.cast.set(data.cast);
-            this.loading.set(false);
-          },
-          error: () => this.loading.set(false),
-        });
-      }
-    });
-  }
+  cast = input.required<CastMember[] | null>();
+  items = computed(() => this.cast() ?? []);
 }

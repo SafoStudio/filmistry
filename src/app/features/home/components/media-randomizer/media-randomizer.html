@@ -1,9 +1,5 @@
 <div class="container">
-  @if (loading()) {
-    <div class="loader">
-      <app-loader />
-    </div>
-  } @else if (randomItem(); as item) {
+  @if (randomItem(); as item) {
     <div class="poster-box">
       <a [routerLink]="detailLink()">
         <img

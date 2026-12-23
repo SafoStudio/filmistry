@@ -15,19 +15,13 @@
 
   @if (error()) {
     <p class="status status--error">{{ error() }}</p>
-  } @else if (loading() && items().length === 0) {
-    <app-loader />
-  } @else if (isEmpty()) {
+  } @else if (items().length === 0) {
     <p class="media-page__empty">No results</p>
   } @else {
-    <div
-      class="movie-gallery"
-      [class.movie-gallery--leaving]="isLeaving()"
-    >
-      @for (item of items(); track item.id; let i = $index) {
+    <div class="movie-gallery">
+      @for (item of items(); track item.id) {
         <app-media-card
           class="movie-gallery__item"
-          [style.--i]="i % 20"
           [media]="item"
           [mediaType]="activeMediaType()"
         />
@@ -40,6 +34,10 @@
         [loading]="loadingMore()"
         (loadMore)="loadMore()"
       />
+    }
+
+    @if (loadMoreError()) {
+      <p class="status status--error">Failed to load more results. Try again.</p>
     }
 
     <app-pagination

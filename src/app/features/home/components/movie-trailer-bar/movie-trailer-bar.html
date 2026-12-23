@@ -1,7 +1,5 @@
 <section class="trailer-bar">
-  @if (loading()) {
-    <app-loader />
-  } @else {
+  @if (items().length > 0) {
     <h2 class="trailer-bar__title">Trending trailers today</h2>
 
     <div class="trailer-bar__container">

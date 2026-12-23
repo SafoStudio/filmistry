@@ -1,55 +1,30 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { MediaService, MediaType } from '@core/services/media.service';
+import { Component, computed, effect, inject, input, signal, DestroyRef } from '@angular/core';
 import { MediaImage } from '@core/models/media-images.model';
 import { Icon } from '@shared/components/icon/icon';
-import { Loader } from '@shared/components/loader/loader';
 import { LightboxService } from './lightbox/lightbox.service';
 
 @Component({
   selector: 'app-gallery-section',
-  imports: [Icon, Loader],
+  imports: [Icon],
   templateUrl: './gallery-section.html',
   styleUrl: './gallery-section.scss',
 })
 export class GallerySection {
-  private mediaService = inject(MediaService);
   private lightbox = inject(LightboxService);
 
-  id = input.required<string>();
-  mediaType = input.required<MediaType>();
-
-  images = signal<MediaImage[]>([]);
-  loading = signal(true);
+  gallery = input.required<MediaImage[] | null>();
+  images = computed(() => this.gallery() ?? []);
   currentSlide = signal(0);
 
   totalSlides = computed(() => this.images().length);
   counter = computed(() => `${this.currentSlide() + 1} of ${this.totalSlides()}`);
 
-  private lastLoadedId: string | null = null;
-  private lastLoadedType: MediaType | null = null;
-
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.lightbox.close());
     effect(() => {
-      const itemId = this.id();
-      const type = this.mediaType();
-      if (!itemId || !type) return;
-
-      if (this.lastLoadedId === itemId && this.lastLoadedType === type) return;
-
-      this.lastLoadedId = itemId;
-      this.lastLoadedType = type;
-
-      this.loading.set(true);
-      this.images.set([]);
+      this.gallery();
+      this.lightbox.close();
       this.currentSlide.set(0);
-
-      this.mediaService.getImages(type, itemId).subscribe({
-        next: (data) => {
-          this.images.set(data.backdrops);
-          this.loading.set(false);
-        },
-        error: () => this.loading.set(false),
-      });
     });
   }
 

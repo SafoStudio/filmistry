@@ -1,10 +1,6 @@
 <div class="filters" [class.filters--open]="filtersOpen()">
   <div class="filters__bar" #bar>
-    <div
-      class="filters__title"
-      #titleEl
-      [style.transform]="'translateX(' + titleOffset() + 'px)'"
-    >
+    <div class="filters__title" #titleEl [style.transform]="'translateX(' + titleOffset() + 'px)'">
       {{ title() }}
     </div>
 
@@ -25,38 +21,28 @@
     </button>
   </div>
 
-  <div
-    class="filters__panel"
-    [class.filters__panel--open]="filtersOpen()"
-  >
+  <div class="filters__panel" [class.filters__panel--open]="filtersOpen()">
     <div class="filters__genres">
       <div class="filters__label-block">Genres</div>
 
-      @if (genresLoading()) {
-        <div class="filters__genres-loading">Loading genres...</div>
-      } @else {
-        <div class="filters__chips">
-          @for (genre of genres(); track genre.id) {
-            <button
-              type="button"
-              class="filters__chip"
-              [class.filters__chip--active]="isGenreSelected(genre.id)"
-              (click)="toggleGenre(genre.id)"
-            >
-              {{ genre.name }}
-            </button>
-          }
-        </div>
-      }
+      <div class="filters__chips">
+        @for (genre of genres(); track genre.id) {
+          <button
+            type="button"
+            class="filters__chip"
+            [class.filters__chip--active]="isGenreSelected(genre.id)"
+            (click)="toggleGenre(genre.id)"
+          >
+            {{ genre.name }}
+          </button>
+        }
+      </div>
     </div>
 
     <div class="filters__controls">
       <label class="filters__label">
         Sort by
-        <select
-          class="filters__select"
-          (change)="onSortChange($event)"
-        >
+        <select class="filters__select" (change)="onSortChange($event)">
           @for (opt of sortList; track opt.value) {
             <option [value]="opt.value" [selected]="selectedSort() === opt.value">
               {{ opt.label }}
@@ -67,10 +53,7 @@
 
       <label class="filters__label">
         Year
-        <select
-          class="filters__select"
-          (change)="onYearChange($event)"
-        >
+        <select class="filters__select" (change)="onYearChange($event)">
           <option value="" [selected]="selectedYear() === null">Any</option>
           @for (y of years; track y) {
             <option [value]="y" [selected]="selectedYear() === y">{{ y }}</option>
@@ -80,10 +63,7 @@
 
       <label class="filters__label">
         Rating
-        <select
-          class="filters__select"
-          (change)="onRatingChange($event)"
-        >
+        <select class="filters__select" (change)="onRatingChange($event)">
           <option value="" [selected]="selectedRating() === null">Any</option>
           @for (opt of ratingOptions; track opt.value) {
             <option [value]="opt.value" [selected]="selectedRating() === opt.value">
@@ -94,18 +74,10 @@
       </label>
 
       <div class="filters__actions">
-        <button
-          type="button"
-          class="filters__btn filters__btn--primary"
-          (click)="onApply()"
-        >
+        <button type="button" class="filters__btn filters__btn--primary" (click)="onApply()">
           Apply
         </button>
-        <button
-          type="button"
-          class="filters__btn filters__btn--secondary"
-          (click)="onReset()"
-        >
+        <button type="button" class="filters__btn filters__btn--secondary" (click)="onReset()">
           Reset
         </button>
       </div>

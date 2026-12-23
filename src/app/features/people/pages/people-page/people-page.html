@@ -1,13 +1,11 @@
 <section class="people">
   <h2 class="visually-hidden">Stars</h2>
 
-  @if (loading()) {
-    <app-loader />
-  } @else if (error()) {
+  @if (error()) {
     <p class="people__error">{{ error() }}</p>
   } @else {
     <div class="people__grid">
-      @for (person of people(); track person.id) {
+      @for (person of people() ?? []; track person.id) {
         <app-person-card [person]="person" />
       }
     </div>

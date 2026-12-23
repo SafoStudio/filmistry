@@ -1,18 +1,17 @@
 import {
   Component,
-  inject,
   input,
   output,
   signal,
   effect,
+  computed,
   untracked,
   viewChild,
   ElementRef,
-  OnInit,
   OnDestroy,
   afterNextRender,
 } from '@angular/core';
-import { GenreService } from '@core/services/genre.service';
+import { MOVIE_GENRES, TV_GENRES } from '@core/constants/genres';
 import { Genre } from '@core/models/genre.model';
 import { Icon } from '../icon/icon';
 
@@ -31,9 +30,7 @@ export type FiltersMediaType = 'movie' | 'tv';
   templateUrl: './filters-panel.html',
   styleUrl: './filters-panel.scss',
 })
-export class FiltersPanel implements OnInit, OnDestroy {
-  private genreService = inject(GenreService);
-
+export class FiltersPanel implements OnDestroy {
   title = input<string>('All');
   filtersOpen = input<boolean>(true);
   mediaType = input.required<FiltersMediaType>();
@@ -47,8 +44,11 @@ export class FiltersPanel implements OnInit, OnDestroy {
   reset = output<void>();
   close = output<void>();
 
-  genres = signal<Genre[]>([]);
-  genresLoading = signal(true);
+  genres = computed<Genre[]>(() =>
+    Object.entries(this.mediaType() === 'movie' ? MOVIE_GENRES : TV_GENRES)
+      .map(([id, name]) => ({ id: Number(id), name }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'en')),
+  );
 
   selectedSort = signal('popularity.desc');
   selectedGenres = signal<Set<number>>(new Set());
@@ -131,21 +131,6 @@ export class FiltersPanel implements OnInit, OnDestroy {
     afterNextRender(() => {
       this.setupResizeObserver();
       this.recalcOffsets();
-    });
-  }
-
-  ngOnInit(): void {
-    const request =
-      this.mediaType() === 'movie'
-        ? this.genreService.getMovieGenres()
-        : this.genreService.getTvGenres();
-
-    request.subscribe({
-      next: (data) => {
-        this.genres.set(data.genres);
-        this.genresLoading.set(false);
-      },
-      error: () => this.genresLoading.set(false),
     });
   }
 

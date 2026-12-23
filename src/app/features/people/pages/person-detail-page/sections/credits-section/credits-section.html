@@ -2,10 +2,9 @@
   <h2 class="credits__title">Films &amp; Series</h2>
 
   <app-carousel
-    [items]="credits()"
-    [loading]="loading()"
+    [items]="items()"
     [cardWidth]="162"
-    [emptyMessage]="'No credits available'"
+    [emptyMessage]="credits() === null ? 'Failed to load credits' : 'No credits available'"
   >
     <ng-template #slide let-credit>
       <a class="credits__link" [routerLink]="detailLink(credit)">

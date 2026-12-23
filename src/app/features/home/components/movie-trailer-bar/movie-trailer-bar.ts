@@ -4,7 +4,8 @@ import {
   signal,
   effect,
   computed,
-  output,
+  input,
+  DestroyRef,
   afterNextRender,
   OnDestroy,
   HostListener,
@@ -12,12 +13,12 @@ import {
 import { MediaService } from '@core/services/media.service';
 import { TrendingItem } from '@core/models/trending.model';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Loader } from '@shared/components/loader/loader';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Icon } from '@shared/components/icon/icon';
 
 @Component({
   selector: 'app-movie-trailer-bar',
-  imports: [Loader, Icon],
+  imports: [Icon],
   templateUrl: './movie-trailer-bar.html',
   styleUrl: './movie-trailer-bar.scss',
 })
@@ -25,10 +26,8 @@ export class MovieTrailerBar implements OnDestroy {
   private mediaService = inject(MediaService);
   private sanitizer = inject(DomSanitizer);
 
-  loaded = output<void>();
-
-  items = signal<TrendingItem[]>([]);
-  loading = signal(true);
+  items = input.required<TrendingItem[]>();
+  private destroyRef = inject(DestroyRef);
   currentIndex = signal(0);
   visibleCount = signal(1);
   isFading = signal(false);
@@ -56,23 +55,6 @@ export class MovieTrailerBar implements OnDestroy {
 
   constructor() {
     effect(() => {
-      this.mediaService.getTrendingMoviesDay().subscribe({
-        next: (data) => {
-          this.items.set(data.results);
-          this.loading.set(false);
-          this.loaded.emit();
-          if (typeof window !== 'undefined') {
-            setTimeout(() => this.preloadUpcoming(), 50);
-          }
-        },
-        error: () => {
-          this.loading.set(false);
-          this.loaded.emit();
-        },
-      });
-    });
-
-    effect(() => {
       if (typeof document === 'undefined') return;
       document.body.style.overflow = this.isModalOpen() ? 'hidden' : '';
     });
@@ -80,6 +62,7 @@ export class MovieTrailerBar implements OnDestroy {
     afterNextRender(() => {
       this.updateVisibleCount();
       this.startAuto();
+      this.preloadUpcoming();
     });
   }
 
@@ -194,14 +177,13 @@ export class MovieTrailerBar implements OnDestroy {
 
     this.isFading.set(true);
 
-    await Promise.all([
-      this.preloadImages(targetUrls),
-      new Promise((res) => setTimeout(res, 140)),
-    ]);
+    await Promise.all([this.preloadImages(targetUrls), new Promise((res) => setTimeout(res, 140))]);
 
+    if (this.destroyRef.destroyed) return;
     this.currentIndex.set(targetIndex);
 
     requestAnimationFrame(() => {
+      if (this.destroyRef.destroyed) return;
       this.isFading.set(false);
       this.isNavigating = false;
       this.preloadUpcoming();
@@ -234,21 +216,24 @@ export class MovieTrailerBar implements OnDestroy {
 
   openTrailer(item: TrendingItem): void {
     this.stopAuto();
-    this.mediaService.getDetail('movie', String(item.id)).subscribe({
-      next: (detail) => {
-        if (!detail.trailerKey) {
-          this.startAuto();
-          return;
-        }
-        this.trailerUrl.set(
-          this.sanitizer.bypassSecurityTrustResourceUrl(
-            `https://www.youtube.com/embed/${detail.trailerKey}`,
-          ),
-        );
-        this.isModalOpen.set(true);
-      },
-      error: () => this.startAuto(),
-    });
+    this.mediaService
+      .getDetail('movie', String(item.id))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (detail) => {
+          if (!detail.trailerKey) {
+            this.startAuto();
+            return;
+          }
+          this.trailerUrl.set(
+            this.sanitizer.bypassSecurityTrustResourceUrl(
+              `https://www.youtube.com/embed/${detail.trailerKey}`,
+            ),
+          );
+          this.isModalOpen.set(true);
+        },
+        error: () => this.startAuto(),
+      });
   }
 
   closeTrailer(): void {

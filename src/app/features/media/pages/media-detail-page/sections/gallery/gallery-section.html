@@ -1,5 +1,5 @@
-@if (loading()) {
-  <app-loader />
+@if (gallery() === null) {
+  <p class="no-images">Failed to load images</p>
 } @else if (totalSlides() === 0) {
   <p class="no-images">No Images</p>
 } @else {
@@ -23,13 +23,23 @@
     </div>
 
     <div class="polaroid__footer">
-      <button type="button" class="polaroid__nav polaroid__nav--prev" (click)="prev()" aria-label="Previous">
+      <button
+        type="button"
+        class="polaroid__nav polaroid__nav--prev"
+        (click)="prev()"
+        aria-label="Previous"
+      >
         <app-icon name="chevron-left" [size]="22" />
       </button>
 
       <span class="polaroid__counter">{{ counter() }}</span>
 
-      <button type="button" class="polaroid__nav polaroid__nav--next" (click)="next()" aria-label="Next">
+      <button
+        type="button"
+        class="polaroid__nav polaroid__nav--next"
+        (click)="next()"
+        aria-label="Next"
+      >
         <app-icon name="chevron-right" [size]="22" />
       </button>
     </div>

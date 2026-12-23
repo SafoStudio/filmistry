@@ -1,6 +1,7 @@
 <div class="search-page">
   <h1 class="search-page__title">
-    Search results for "<span class="search-page__query">{{ query() }}</span>"
+    Search results for "<span class="search-page__query">{{ query() }}</span
+    >"
   </h1>
 
   <div class="search-page__tabs">
@@ -38,9 +39,7 @@
     </button>
   </div>
 
-  @if (loading()) {
-    <app-loader />
-  } @else if (error()) {
+  @if (error()) {
     <p class="search-page__error">{{ error() }}</p>
   } @else if (results().length === 0) {
     <p class="search-page__empty">No results found</p>
@@ -48,10 +47,7 @@
     <div class="search-page__grid">
       @for (result of results(); track result.mediaType + '-' + result.id) {
         @if (result.mediaType === 'person') {
-          <a
-            class="search-page__person"
-            [routerLink]="['/people', result.id]"
-          >
+          <a class="search-page__person" [routerLink]="['/people', result.id]">
             @if (result.posterUrl) {
               <img
                 class="search-page__person-img"
@@ -74,7 +70,7 @@
             [media]="{
               id: result.id,
               title: result.title,
-              posterUrl: result.posterUrl
+              posterUrl: result.posterUrl,
             }"
             [mediaType]="result.mediaType"
           />

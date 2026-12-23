@@ -79,3 +79,34 @@ button:focus-visible {
     margin: 0;
   }
 }
+
+.navigation-progress {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 0 auto;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-surface);
+
+  &::after {
+    content: '';
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: var(--color-accent);
+    animation: navigation-progress 1.2s linear infinite;
+  }
+}
+
+@keyframes navigation-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-progress::after {
+    width: 100%;
+    animation: none;
+  }
+}

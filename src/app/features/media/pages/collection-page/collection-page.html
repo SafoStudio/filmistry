@@ -1,18 +1,12 @@
 <div class="collection">
-  @if (loading()) {
-    <app-loader />
-  } @else if (error()) {
+  @if (error()) {
     <p class="collection__error">{{ error() }}</p>
   } @else if (collection(); as c) {
     <div
       class="collection__hero"
-      [class.collection__hero--closing]="isClosing()"
       [style.backgroundImage]="c.backdropUrl ? 'url(' + c.backdropUrl + ')' : 'none'"
     >
-      <app-page-curl
-        [closing]="isClosing()"
-        (close)="closeDetail()"
-      />
+      <app-page-curl (close)="closeDetail()" />
 
       <div class="collection__hero-content">
         <h1 class="collection__title">{{ c.name }}</h1>

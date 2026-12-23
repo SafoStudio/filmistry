@@ -1,20 +1,14 @@
-@if (loading()) {
-  <app-loader />
-} @else if (error()) {
+@if (error()) {
   <p class="status status--error">{{ error() }}</p>
 } @else if (item(); as m) {
   <section
     class="backgroundImageContainer"
-    [class.backgroundImageContainer--closing]="isClosing()"
     [style.backgroundImage]="m.backdropUrl ? 'url(' + m.backdropUrl + ')' : 'none'"
   >
-    <app-page-curl
-      [closing]="isClosing()"
-      (close)="closeDetail()"
-    />
+    <app-page-curl (close)="closeDetail()" />
 
     <div class="movieCard movieCard--visible" #cardRef>
-      <div class="posterImage fade-item" style="--i: 0" #posterCol>
+      <div class="posterImage fade-item" #posterCol>
         @if (m.posterUrl) {
           <img [src]="m.posterUrl" [alt]="m.title" />
         }
@@ -23,11 +17,11 @@
       <div class="description">
         <div class="info">
           <div class="info__header" #infoHeader>
-            <div class="titleBox fade-item" style="--i: 1">
+            <div class="titleBox fade-item">
               <h1>{{ m.title }}</h1>
             </div>
 
-            <div class="ratingBox fade-item" style="--i: 2">
+            <div class="ratingBox fade-item">
               <app-rating-bar [rating]="m.voteAverage" />
               <p class="releaseYear">
                 {{ m.releaseYear }}
@@ -41,7 +35,6 @@
             @if (externalIds(); as ids) {
               <app-external-links
                 class="mediaDetail__links fade-item"
-                style="--i: 5"
                 [ids]="ids"
                 [kind]="mediaType()"
               />
@@ -53,7 +46,6 @@
               class="overview fade-item"
               #overview
               [class.overview--clipped]="isOverviewOverflowing() && !isOverviewExpanded()"
-              style="--i: 3"
             >
               {{ m.overview }}
             </p>
@@ -72,7 +64,7 @@
           }
         </div>
 
-        <div class="addInfo fade-item" style="--i: 4">
+        <div class="addInfo fade-item">
           <div class="addInfo__left">
             <div class="linkBox" [class.linkBox--active]="activeSection() === 'cast'">
               <button type="button" class="linkPage" (click)="toggleSection('cast')" aria-label="Cast">
@@ -105,10 +97,7 @@
           </div>
 
           @if (m.belongsToCollection; as col) {
-            <a
-              class="addInfo__collection"
-              [routerLink]="['/collection', col.id]"
-            >
+            <a class="addInfo__collection" [routerLink]="['/collection', col.id]">
               <span class="addInfo__collection-label">Collection</span>
               <span class="addInfo__collection-name">{{ col.name }}</span>
             </a>

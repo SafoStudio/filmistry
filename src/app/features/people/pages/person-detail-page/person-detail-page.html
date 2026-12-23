@@ -1,48 +1,25 @@
-@if (loading()) {
-  <app-loader />
-} @else if (error()) {
+@if (error()) {
   <p class="status status--error">{{ error() }}</p>
 } @else if (person(); as p) {
-  <section
-    class="person"
-    [class.person--closing]="isClosing()"
-  >
-    <div
-      class="person__container"
-      [class.person__container--closing]="isClosing()"
-    >
-      <app-page-curl
-        [closing]="isClosing()"
-        (close)="closeDetail()"
-      />
+  <section class="person">
+    <div class="person__container">
+      <app-page-curl (close)="closeDetail()" />
 
       <div class="person__columns">
         <div class="person__left" #leftCol>
           @if (p.profileUrl) {
             <div class="person__photo-box">
-              <img
-                class="person__photo"
-                [src]="p.profileUrl"
-                [alt]="p.name"
-              />
+              <img class="person__photo" [src]="p.profileUrl" [alt]="p.name" />
             </div>
           }
 
           <h2 class="person__name">{{ p.name }}</h2>
 
-          <p class="person__meta">
-            Birthday: {{ p.birthday || 'was born on one fine day' }}
-          </p>
-          <p class="person__meta">
-            Place of Birth: {{ p.placeOfBirth || 'on planet earth' }}
-          </p>
+          <p class="person__meta">Birthday: {{ p.birthday || 'was born on one fine day' }}</p>
+          <p class="person__meta">Place of Birth: {{ p.placeOfBirth || 'on planet earth' }}</p>
 
           @if (externalIds(); as ids) {
-            <app-external-links
-              class="person__links"
-              [ids]="ids"
-              kind="person"
-            />
+            <app-external-links class="person__links" [ids]="ids" kind="person" />
           }
         </div>
 
@@ -79,10 +56,7 @@
                   <ul class="person__known-for-list">
                     @for (credit of topCredits(); track credit.mediaType + '-' + credit.id) {
                       <li class="person__known-for-item">
-                        <a
-                          class="person__known-for-link"
-                          [routerLink]="creditLink(credit)"
-                        >
+                        <a class="person__known-for-link" [routerLink]="creditLink(credit)">
                           {{ credit.title }}
                         </a>
                       </li>
@@ -98,6 +72,6 @@
       </div>
     </div>
 
-    <app-credits-section [id]="id()" />
+    <app-credits-section [credits]="detail().credits" />
   </section>
 }

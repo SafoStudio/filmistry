@@ -1,12 +1,8 @@
 <div class="container">
   <h1 class="visually-hidden">Filmistry — movies, TV shows, and people</h1>
 
-  <div class="home-content" [class.home-content--hidden]="!isAllLoaded()">
-    <app-media-randomizer (loaded)="onChildLoaded()" />
-    <app-movie-trailer-bar (loaded)="onChildLoaded()" />
+  <div class="home-content">
+    <app-media-randomizer [randomItem]="home().featured" />
+    <app-movie-trailer-bar [items]="home().trailers" />
   </div>
-
-  @if (!isAllLoaded()) {
-    <app-loader />
-  }
 </div>
