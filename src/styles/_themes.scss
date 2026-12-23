@@ -8,6 +8,17 @@
   --color-accent: #c9a227;
   --color-accent-hover: #e6b422;
   --color-footer-accent: rgba(20, 220, 220, 0.914);
+  --soft-panel-background:
+    linear-gradient(
+      to right,
+      var(--color-bg) 0%,
+      color-mix(in srgb, var(--color-bg) 55%, transparent) 7%,
+      transparent 18%,
+      transparent 82%,
+      color-mix(in srgb, var(--color-bg) 55%, transparent) 93%,
+      var(--color-bg) 100%
+    ),
+    linear-gradient(to bottom, var(--color-bg) 0%, var(--color-surface) 50%, var(--color-bg) 100%);
   --color-overlay: rgba(20, 15, 10, 0.7);
   --color-megamenu: #2a211a;
   --btn-gradient-top: rgba(255, 255, 255, 0.08);
