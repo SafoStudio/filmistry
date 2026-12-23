@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="168" viewBox="0 0 360 168" fill="none">
+  <defs>
+    <g id="spark" stroke-linejoin="round">
+      <path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z" fill="#A5A5A5" fill-opacity=".19" stroke="#A5A5A5" stroke-width=".65"/>
+    </g>
+    <g id="star">
+      <path d="M0-8L2.35-2.6 8-2.2 3.8 1.7 5 7.5 0 4.3-5 7.5-3.8 1.7-8-2.2-2.35-2.6Z" fill="#B0B0B0" fill-opacity=".12" stroke="#B0B0B0" stroke-width=".7" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <g opacity=".75">
+    <use href="#spark" transform="translate(28 29) scale(.9)"/>
+    <use href="#star" transform="translate(93 13) rotate(18) scale(.64)"/>
+    <use href="#spark" transform="translate(144 48) scale(.38)"/>
+    <use href="#spark" transform="translate(224 20) scale(.75)"/>
+    <use href="#star" transform="translate(302 41) rotate(-16) scale(.75)"/>
+    <use href="#spark" transform="translate(347 83) scale(.46)"/>
+    <use href="#spark" transform="translate(67 114) scale(1.05)"/>
+    <use href="#star" transform="translate(17 151) rotate(15) scale(.48)"/>
+    <use href="#spark" transform="translate(178 145) scale(.65)"/>
+    <use href="#star" transform="translate(265 126) rotate(-15) scale(.61)"/>
+    <use href="#spark" transform="translate(326 151) scale(.93)"/>
+  </g>
+  <g fill="#A5A5A5" opacity=".64">
+    <circle cx="51" cy="59" r="1"/><circle cx="116" cy="91" r="1.5"/>
+    <circle cx="13" cy="91" r=".9"/><circle cx="192" cy="64" r="1.2"/>
+    <circle cx="250" cy="52" r=".8"/><circle cx="322" cy="19" r="1.15"/>
+    <circle cx="319" cy="112" r="1.1"/><circle cx="224" cy="155" r="1"/>
+    <circle cx="111" cy="149" r=".85"/><circle cx="284" cy="91" r=".9"/>
+  </g>
+</svg>

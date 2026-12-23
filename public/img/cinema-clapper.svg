@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="124" viewBox="0 0 240 124" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="26" y1="14" x2="220" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#898989"/>
+      <stop offset=".45" stop-color="#C8C8C8"/>
+      <stop offset="1" stop-color="#777777"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="83" y1="18" x2="185" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AFAFAF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#656565" stop-opacity=".035"/>
+    </linearGradient>
+    <pattern id="stripe" width="16" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+      <rect width="8" height="12" fill="#B9B9B9" fill-opacity=".25"/>
+    </pattern>
+    <g id="reel-hole">
+      <path d="M-4-10C-10-15-10-26-4-29C-1-31 5-30 7-26C10-21 9-14 4-10Z" fill="url(#plate)" stroke-width=".85"/>
+    </g>
+  </defs>
+  <g stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round" opacity=".79">
+    <!-- A reel of film partly tucked behind the slate. -->
+    <g transform="translate(67 65) rotate(-13)">
+      <circle r="37" fill="url(#plate)" stroke-width="1.35"/>
+      <circle r="32.5" stroke-width=".65"/>
+      <circle r="29.5" stroke-dasharray="1 2.5" stroke-width=".55" opacity=".75"/>
+      <use href="#reel-hole"/>
+      <use href="#reel-hole" transform="rotate(72)"/>
+      <use href="#reel-hole" transform="rotate(144)"/>
+      <use href="#reel-hole" transform="rotate(216)"/>
+      <use href="#reel-hole" transform="rotate(288)"/>
+      <circle r="7" stroke-width="1.2"/>
+      <circle r="2.5" fill="#AEAEAE" fill-opacity=".35" stroke-width=".7"/>
+      <path d="M-26-26A37 37 0 0 1 26-26M27 25A37 37 0 0 1-26 26" opacity=".5" stroke-width="1.8"/>
+    </g>
+    <path d="M43 94Q25 101 18 91Q13 81 26 77M48 100Q28 111 14 100Q3 89 14 80Q20 75 26 77" stroke-width="1.1"/>
+    <path d="M44 97Q26 105 18 96Q8 87 18 81" stroke-width=".65" stroke-dasharray="2 3"/>
+
+    <!-- Open hinged clapperboard with engraved slate lines. -->
+    <path d="M100 49H204V103Q204 107 200 107H104Q100 107 100 103Z" fill="url(#plate)" stroke-width="1.4"/>
+    <rect x="105" y="64" width="94" height="38" rx="2" stroke-width=".65"/>
+    <path d="M106 78H198M106 90H198M137 64V78M168 64V78" stroke-width=".65"/>
+    <path d="M110 72H130M141 72H164M173 72H194M110 85H194M110 97H160" stroke-width=".7" opacity=".7"/>
+    <path d="M100 49H204V60H100Z" fill="url(#stripe)" stroke-width="1.15"/>
+    <g transform="rotate(-16 103 48)">
+      <rect x="100" y="32" width="105" height="12" rx="1" fill="url(#stripe)" stroke-width="1.2"/>
+      <path d="M104 35H201" stroke-width=".55" opacity=".75"/>
+    </g>
+    <path d="M101 36Q99 36 99 39V58H113V41Q113 39 111 39Z" fill="url(#plate)" stroke-width="1"/>
+    <circle cx="106" cy="47" r="2.2" stroke-width=".8"/>
+    <circle cx="106" cy="54" r="1.3" stroke-width=".6"/>
+    <path d="M102 111H207M116 115H193" stroke-width=".65" opacity=".65"/>
+  </g>
+  <g stroke="#B5B5B5" stroke-width=".7" stroke-linecap="round" opacity=".46">
+    <path d="M30 23V34M24.5 28.5H35.5M213 21V36M205.5 28.5H220.5M85 10V18M81 14H89"/>
+    <path d="M30 26L32.5 28.5 30 31 27.5 28.5ZM213 25L216.5 28.5 213 32 209.5 28.5Z" fill="#A5A5A5" fill-opacity=".18"/>
+  </g>
+</svg>

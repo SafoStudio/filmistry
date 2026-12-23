@@ -22,10 +22,10 @@ html {
 }
 
 body {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   color: var(--color-text);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 a,
@@ -88,10 +88,18 @@ button:focus-visible {
   }
 }
 
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 .app-main {
   display: block;
+  flex: 1 0 auto;
   margin: 200px 0 0;
-  min-height: calc(100vh - 65px);
+  min-height: 0;
 }
 
 /* CDK Overlay backdrop */
@@ -106,6 +114,7 @@ button:focus-visible {
 
 @media screen and (max-width: 768px) {
   .app-main {
+    flex: 0 0 auto;
     margin: 0;
   }
 }

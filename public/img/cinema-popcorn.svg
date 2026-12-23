@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="124" viewBox="0 0 240 124" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="14" y1="13" x2="222" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5A5A5"/>
+      <stop offset=".48" stop-color="#D0D0D0"/>
+      <stop offset="1" stop-color="#777777"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="92" y1="39" x2="146" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B4B4B4" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#717171" stop-opacity=".035"/>
+    </linearGradient>
+    <pattern id="hatching" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V4" stroke="#B7B7B7" stroke-width=".6" opacity=".24"/>
+    </pattern>
+    <g id="kernel" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-7 3C-12 1-11-5-7-7C-5-12 1-11 4-7C9-9 13-5 10-1C15 3 10 9 5 8C1 12-5 9-5 6C-7 7-9 5-7 3Z" fill="url(#paper)"/>
+      <path d="M-5-2C-2-4 1-2 1 2M3-5C5-3 5-1 4 1M-3 6C-1 4 2 4 4 6" stroke-width=".7" opacity=".8"/>
+    </g>
+    <clipPath id="bucket">
+      <path d="M87 48H153L145 105Q144 109 140 109H100Q96 109 95 105Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Fine art-deco flourishes framing the popcorn carton. -->
+  <g stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round" opacity=".46">
+    <path d="M10 67H57L69 55H83M157 55H171L183 67H230" stroke-width=".8"/>
+    <path d="M25 74H62L72 64H83M157 64H168L178 74H215" stroke-width=".65"/>
+    <path d="M39 60H55L61 54M179 54L185 60H201" stroke-width=".65"/>
+    <path d="M20 67L24 63 28 67 24 71ZM212 67L216 63 220 67 216 71Z" fill="#A9A9A9" fill-opacity=".22" stroke-width=".65"/>
+    <path d="M69 30V43M62.5 36.5H75.5M169 28V42M162 35H176M53 89L56 92 53 95 50 92ZM187 89L190 92 187 95 184 92Z" stroke-width=".8"/>
+    <path d="M105 16V22M102 19H108M143 11V19M139 15H147" stroke-width=".7"/>
+    <path d="M67 113H173M80 117H160" stroke-width=".7"/>
+  </g>
+
+  <g stroke="url(#ink)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+    <!-- A pile of hand-drawn popcorn kernels. -->
+    <use href="#kernel" transform="translate(94 39) rotate(-23) scale(.88)"/>
+    <use href="#kernel" transform="translate(106 29) rotate(17) scale(.94)"/>
+    <use href="#kernel" transform="translate(123 25) rotate(-13) scale(1.04)"/>
+    <use href="#kernel" transform="translate(140 31) rotate(25) scale(.93)"/>
+    <use href="#kernel" transform="translate(150 42) rotate(-20) scale(.78)"/>
+    <use href="#kernel" transform="translate(111 40) rotate(35) scale(.87)"/>
+    <use href="#kernel" transform="translate(130 41) rotate(-33) scale(.9)"/>
+    <!-- Classic striped paper carton, with a small cinematic star. -->
+    <path d="M87 48H153L145 105Q144 109 140 109H100Q96 109 95 105Z" fill="url(#paper)" stroke-width="1.5"/>
+    <g clip-path="url(#bucket)" stroke-width=".7">
+      <path d="M96 48H105L111 110H105ZM135 48H144L135 110H129Z" fill="url(#hatching)" opacity=".8"/>
+      <path d="M90 55H150M94 101H146" opacity=".72"/>
+      <circle cx="120" cy="79" r="15" fill="#444444" fill-opacity=".3"/>
+      <circle cx="120" cy="79" r="12" stroke-dasharray="1 2.5" opacity=".7"/>
+      <path d="M120 69L122.7 76.2 130 76.5 124.3 81 126.3 88 120 83.7 113.7 88 115.7 81 110 76.5 117.3 76.2Z" fill="#B5B5B5" fill-opacity=".24" stroke-width="1"/>
+    </g>
+    <rect x="84" y="45" width="72" height="7" rx="2" fill="url(#paper)" stroke-width="1.2"/>
+    <path d="M88 48H152" stroke-width=".65" opacity=".7"/>
+  </g>
+</svg>
