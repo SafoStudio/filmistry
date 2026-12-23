@@ -8,7 +8,7 @@ import express from 'express';
 import { join } from 'node:path';
 import 'dotenv/config';
 import { API_PREFIX } from './server/constants';
-import { moviesRouter } from './server/routes/movies'
+import { moviesRouter } from './server/routes/movies';
 import { trendingRouter } from './server/routes/trending';
 import { tvRouter } from './server/routes/tv';
 import { peopleRouter } from './server/routes/people';
@@ -20,7 +20,16 @@ import { collectionsRouter } from './server/routes/collections';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const allowedHosts = [
+  'localhost',
+  '127.0.0.1',
+  process.env['VERCEL_URL'],
+  process.env['VERCEL_PROJECT_PRODUCTION_URL'],
+  ...(process.env['NG_ALLOWED_HOSTS']?.split(',') ?? []),
+]
+  .map((host) => host?.trim())
+  .filter((host): host is string => !!host);
+const angularApp = new AngularNodeAppEngine({ allowedHosts });
 
 /**
  * API routes
@@ -39,7 +48,12 @@ app.use(`${API_PREFIX}/collections`, collectionsRouter);
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
+    maxAge: '1h',
+    setHeaders: (res, path) => {
+      if (/-[A-Za-z0-9_-]{8}\.(js|css)$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
     index: false,
     redirect: false,
   }),
