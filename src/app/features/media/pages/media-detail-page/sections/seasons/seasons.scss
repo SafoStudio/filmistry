@@ -9,48 +9,45 @@
   box-sizing: border-box;
 }
 
-.seasons__title {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--color-text);
-  margin: 0 0 16px;
-  align-self: flex-start;
-}
-
 .seasons__empty {
   color: var(--color-text-muted);
   padding: 16px 0;
 }
 
 .seasons__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(140px, 1fr));
-  gap: 16px;
+  --season-columns: 2;
+  --season-gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--season-gap);
   width: 100%;
 }
 
 @media screen and (min-width: 568px) {
   .seasons__grid {
-    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    --season-columns: 3;
   }
 }
 
 @media screen and (min-width: 768px) {
   .seasons__grid {
-    grid-template-columns: repeat(4, minmax(140px, 1fr));
-    gap: 18px;
+    --season-columns: 4;
+    --season-gap: 18px;
   }
 }
 
 @media screen and (min-width: 1100px) {
   .seasons__grid {
-    grid-template-columns: repeat(5, minmax(140px, 1fr));
-    gap: 20px;
+    --season-columns: 5;
+    --season-gap: 20px;
   }
 }
 
 .seasons__card {
   display: block;
+  flex: 0 0 calc((100% - (var(--season-columns) - 1) * var(--season-gap)) / var(--season-columns));
+  min-width: 0;
   text-decoration: none;
   color: inherit;
   position: relative;

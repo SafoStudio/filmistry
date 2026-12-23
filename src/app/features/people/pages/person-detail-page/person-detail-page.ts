@@ -43,6 +43,7 @@ export class PersonDetailPage implements OnDestroy {
 
   bioRef = viewChild<ElementRef<HTMLParagraphElement>>('bio');
   leftColRef = viewChild<ElementRef<HTMLDivElement>>('leftCol');
+  rightColRef = viewChild<ElementRef<HTMLDivElement>>('rightCol');
 
   private resizeObserver: ResizeObserver | null = null;
 
@@ -53,9 +54,10 @@ export class PersonDetailPage implements OnDestroy {
     });
 
     afterRenderEffect(() => {
+      const biography = this.person()?.biography;
       const bio = this.bioRef();
       const leftCol = this.leftColRef();
-      if (bio && leftCol) {
+      if (biography && bio && leftCol) {
         this.checkBioOverflow();
       }
     });
@@ -73,16 +75,22 @@ export class PersonDetailPage implements OnDestroy {
     if (typeof ResizeObserver === 'undefined') return;
 
     const leftCol = this.leftColRef()?.nativeElement;
-    if (!leftCol) return;
+    const rightCol = this.rightColRef()?.nativeElement;
+    this.resizeObserver?.disconnect();
+    if (!leftCol || !rightCol) return;
 
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
-    }
-
+    let lastLeftHeight = -1;
+    let lastRightWidth = -1;
     this.resizeObserver = new ResizeObserver(() => {
+      const leftHeight = leftCol.offsetHeight;
+      const rightWidth = rightCol.clientWidth;
+      if (leftHeight === lastLeftHeight && rightWidth === lastRightWidth) return;
+      lastLeftHeight = leftHeight;
+      lastRightWidth = rightWidth;
       this.checkBioOverflow();
     });
     this.resizeObserver.observe(leftCol);
+    this.resizeObserver.observe(rightCol);
   }
 
   checkBioOverflow(): void {
@@ -96,8 +104,7 @@ export class PersonDetailPage implements OnDestroy {
       return;
     }
 
-    const leftHeight = leftCol.offsetHeight;
-    bio.style.maxHeight = 'none';
+    const leftHeight = Math.max(180, leftCol.offsetHeight);
     const bioHeight = bio.scrollHeight;
 
     if (bioHeight > leftHeight) {

@@ -5,6 +5,9 @@
   --color-border: #4a3a2a;
   --color-text: #e8d5b5;
   --color-text-muted: #8a7555;
+  --menu-text: var(--color-text);
+  --menu-text-muted: #ac9876;
+  --menu-text-shadow: none;
   --color-accent: #c9a227;
   --color-accent-hover: #e6b422;
   --color-footer-accent: rgba(20, 220, 220, 0.914);
@@ -36,6 +39,9 @@
   --color-border: #5b5b5b;
   --color-text: #476e73;
   --color-text-muted: #a89a7a;
+  --menu-text: #c1d0d2;
+  --menu-text-muted: #a0afb1;
+  --menu-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 8px rgba(125, 175, 182, 0.18);
   --color-accent: #d4a017;
   --color-accent-hover: #e6b422;
   --color-overlay: rgba(0, 0, 0, 0.6);

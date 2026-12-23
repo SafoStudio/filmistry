@@ -4,6 +4,7 @@
       <li class="externalLinks__item">
         <a
           class="externalLinks__link"
+          [class.externalLinks__link--imdb]="link.key === 'imdb'"
           [href]="link.url"
           target="_blank"
           rel="noopener noreferrer"
@@ -13,9 +14,9 @@
           @if (link.key === 'imdb') {
             <app-icon
               [name]="link.icon"
-              [size]="64"
-              [height]="22"
-              viewBox="0 0 64 22"
+              [size]="60"
+              [height]="28"
+              viewBox="0 0 64 30"
             />
           } @else {
             <app-icon

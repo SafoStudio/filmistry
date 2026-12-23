@@ -35,6 +35,15 @@ export class CarouselComponent {
   hasNav = computed(() => this.isOverflowing() && this.items().length > 1);
 
   constructor() {
+    effect((onCleanup) => {
+      const slider = this.slider()?.nativeElement;
+      if (!slider || typeof ResizeObserver === 'undefined') return;
+
+      const observer = new ResizeObserver(() => this.updateArrows());
+      observer.observe(slider);
+      onCleanup(() => observer.disconnect());
+    });
+
     effect(() => {
       const items = this.items();
       if (items.length === 0) return;
