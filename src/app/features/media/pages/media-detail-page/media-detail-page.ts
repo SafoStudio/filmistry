@@ -21,6 +21,7 @@ import { MediaDetailResult } from '../../media.resolvers';
 import { RatingBar } from '@features/media/components/rating-bar/rating-bar';
 import { Icon } from '@shared/components/icon/icon';
 import { PageCurl } from '@shared/components/page-curl/page-curl';
+import { TicketFrame } from '@shared/components/ticket-frame/ticket-frame';
 import { RecommendationsSection } from './sections/recommendations/recommendations';
 import { SeasonsSection } from '@features/media/pages/media-detail-page/sections/seasons/seasons';
 import { ExternalLinks } from '@shared/components/external-links/external-links';
@@ -34,6 +35,7 @@ type DetailSection = 'cast' | 'gallery' | 'reviews' | null;
     RatingBar,
     Icon,
     PageCurl,
+    TicketFrame,
     RecommendationsSection,
     RouterLink,
     SeasonsSection,

@@ -1,23 +1,24 @@
-<div>
-  <div class="container">
-    <div class="comments-wrapper" [class.has-reviews]="items().length === 0">
-      @if (reviews() === null) {
-        <p>Failed to load reviews</p>
-      } @else if (items().length === 0) {
-        <div class="no-review-sms">
-          <p>No reviews</p>
-        </div>
-      } @else {
-        <h2 class="title">Comments</h2>
-        @for (review of items(); track review.id) {
-          <div class="comment-box">
-            <div class="author-box">
-              <p>Author: {{ review.author }}</p>
+﻿<section class="reviews" aria-labelledby="reviews-title">
+  <h2 class="section-heading" id="reviews-title">Comments</h2>
+
+  @if (reviews() === null) {
+    <p class="reviews__empty">Failed to load reviews</p>
+  } @else if (items().length === 0) {
+    <p class="reviews__empty">No reviews</p>
+  } @else {
+    <div class="reviews__list" role="region" aria-label="Comments" tabindex="0">
+      @for (review of items(); track review.id) {
+        <article class="review">
+          <header class="review__author">
+            <span class="review__quote" aria-hidden="true">&#8220;</span>
+            <div class="review__identity">
+              <span class="review__label">Author</span>
+              <span class="review__name">{{ review.author }}</span>
             </div>
-            <p class="content-box">{{ review.content }}</p>
-          </div>
-        }
+          </header>
+          <p class="review__content">{{ review.content }}</p>
+        </article>
       }
     </div>
-  </div>
-</div>
+  }
+</section>

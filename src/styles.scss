@@ -58,6 +58,36 @@ button:focus-visible {
   border: 0;
 }
 
+.section-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  color: #bcbcbc;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-align: center;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    max-width: 110px;
+    height: 1px;
+  }
+
+  &::before {
+    background: linear-gradient(to right, transparent, #555555);
+  }
+
+  &::after {
+    background: linear-gradient(to left, transparent, #555555);
+  }
+}
+
 .app-main {
   display: block;
   margin: 200px 0 0;

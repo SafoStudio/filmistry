@@ -66,32 +66,51 @@
 
         <div class="addInfo fade-item">
           <div class="addInfo__left">
-            <div class="linkBox" [class.linkBox--active]="activeSection() === 'cast'">
-              <button type="button" class="linkPage" (click)="toggleSection('cast')" aria-label="Cast">
-                <app-icon name="users" [size]="22" />
-              </button>
-            </div>
-            <div class="linkBox" [class.linkBox--active]="activeSection() === 'reviews'">
-              <button type="button" class="linkPage" (click)="toggleSection('reviews')" aria-label="Reviews">
-                <app-icon name="comments" [size]="22" />
-              </button>
-            </div>
-            <div class="linkBox" [class.linkBox--active]="activeSection() === 'gallery'">
-              <button type="button" class="linkPage" (click)="toggleSection('gallery')" aria-label="Gallery">
-                <app-icon name="images" [size]="22" />
-              </button>
-            </div>
             <button
               type="button"
-              class="button"
-              [class.button--disabled]="!hasTrailer()"
+              class="section-ticket"
+              [attr.aria-pressed]="activeSection() === 'cast'"
+              (click)="toggleSection('cast')"
+              aria-label="Cast"
+              title="Cast"
+            >
+              <app-ticket-frame />
+              <app-icon name="users" [size]="22" />
+            </button>
+            <button
+              type="button"
+              class="section-ticket"
+              [attr.aria-pressed]="activeSection() === 'reviews'"
+              (click)="toggleSection('reviews')"
+              aria-label="Reviews"
+              title="Reviews"
+            >
+              <app-ticket-frame />
+              <app-icon name="comments" [size]="22" />
+            </button>
+            <button
+              type="button"
+              class="section-ticket"
+              [attr.aria-pressed]="activeSection() === 'gallery'"
+              (click)="toggleSection('gallery')"
+              aria-label="Gallery"
+              title="Gallery"
+            >
+              <app-ticket-frame />
+              <app-icon name="images" [size]="22" />
+            </button>
+            <button
+              type="button"
+              class="trailer-button"
               [disabled]="!hasTrailer()"
               (click)="openTrailer()"
               [attr.aria-label]="hasTrailer() ? 'Play trailer' : 'Trailer not available'"
             >
-              <app-icon name="play" [size]="32" />
+              <span class="trailer-button__play" aria-hidden="true">
+                <app-icon name="play" [size]="32" />
+              </span>
               @if (!hasTrailer()) {
-                <span class="button__tooltip">Trailer not available</span>
+                <span class="trailer-button__tooltip">Trailer not available</span>
               }
             </button>
           </div>

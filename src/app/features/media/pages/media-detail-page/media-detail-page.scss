@@ -1,4 +1,3 @@
-$primary-color: #6da4c07e;
 $text-color: rgb(234, 240, 240);
 $border-radius: 4px;
 $background-color: rgba(69, 78, 83, 0.6);
@@ -15,14 +14,6 @@ $background-color: rgba(69, 78, 83, 0.6);
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.25),
     0 10px 28px rgba(0, 0, 0, 0.15);
-  transition:
-    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.7s ease;
-
-  &--closing {
-    transform: scale(0.96);
-    opacity: 0;
-  }
 }
 
 .movieCard {
@@ -39,11 +30,7 @@ $background-color: rgba(69, 78, 83, 0.6);
   @media screen and (min-width: 768px) {
     flex-direction: row;
     align-items: stretch;
-    background: linear-gradient(
-      to right,
-      rgba(69, 78, 83, 0.96) 30%,
-      rgba(69, 78, 83, 0.6) 70%
-    );
+    background: linear-gradient(to right, rgba(69, 78, 83, 0.96) 30%, rgba(69, 78, 83, 0.6) 70%);
   }
 }
 
@@ -54,6 +41,7 @@ $background-color: rgba(69, 78, 83, 0.6);
     display: block;
     flex: 0 0 auto;
     width: clamp(220px, 28%, 410px);
+    aspect-ratio: 2 / 3;
     border-top-left-radius: 8px;
     border-bottom-left-radius: 8px;
     overflow: hidden;
@@ -96,6 +84,10 @@ $background-color: rgba(69, 78, 83, 0.6);
   flex-direction: column;
   gap: 8px;
   padding-right: 44px;
+
+  @media (min-width: 768px) {
+    padding-right: 86px;
+  }
 }
 
 .titleBox h1 {
@@ -193,7 +185,9 @@ $background-color: rgba(69, 78, 83, 0.6);
   background: transparent;
   color: $text-color;
   cursor: pointer;
-  transition: transform 0.4s ease, color 0.2s ease;
+  transition:
+    transform 0.4s ease,
+    color 0.2s ease;
   transform: rotate(-90deg);
 
   &:hover {
@@ -220,10 +214,12 @@ $background-color: rgba(69, 78, 83, 0.6);
 .addInfo__left {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 
   @media screen and (min-width: 768px) {
-    gap: 20px;
+    gap: 14px;
   }
 }
 
@@ -239,7 +235,11 @@ $background-color: rgba(69, 78, 83, 0.6);
   font-size: 13px;
   text-decoration: none;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     border-color: var(--color-accent);
@@ -260,101 +260,115 @@ $background-color: rgba(69, 78, 83, 0.6);
   font-weight: 600;
 }
 
-.linkBox {
+.section-ticket {
   position: relative;
-  overflow: hidden;
-  border: 1px dashed rgba(244, 241, 241, 0.5);
-  width: 44px;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 52px;
   height: 44px;
-  border-radius: 4px;
-  color: $text-color;
-  background-color: $primary-color;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-  transition: background 0.2s, box-shadow 0.2s;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0),
-      rgba(255, 255, 255, 0.203) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    animation: shine 0.5s;
-    animation-delay: 1000ms;
-  }
-
-  &--active {
-    background-color: #d4a017;
-    border-color: #d4a017;
-    box-shadow: 0 3px 12px rgba(212, 160, 23, 0.35);
-  }
-}
-
-@keyframes shine {
-  0% { left: -100%; }
-  50% { left: 100%; }
-  100% { left: 100%; }
-}
-
-.linkPage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: $text-color;
-  text-decoration: none;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
   background: transparent;
-  border: none;
+  color: #bcbcbc;
   cursor: pointer;
-  font-size: 20px;
-  padding: 0;
-  width: 100%;
-  height: 100%;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    --ticket-fill: #303030;
+    --ticket-stroke: #a0a0a0;
+    color: #f0f0f0;
+  }
+
+  &[aria-pressed='true'] {
+    --ticket-fill: #444444;
+    --ticket-stroke: #d0d0d0;
+    --ticket-edge: #858585;
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #bcbcbc;
+    outline-offset: 2px;
+  }
 }
 
-.button {
+.trailer-button {
   position: relative;
-  width: 76px;
+  display: grid;
+  place-items: center;
+  width: 84px;
   height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 8px;
-  color: $text-color;
-  background-color: red;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid #c94343;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e14c4c, #c91c25 42%, #8f1019);
+  color: #f3eeee;
+  box-shadow:
+    0 3px 0 #55090e,
+    0 5px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 4px rgba(45, 0, 0, 0.45);
   cursor: pointer;
-  font-size: 20px;
-  box-shadow: 0 3px 10px rgba(200, 20, 20, 0.3);
-  transition: background 0.2s, box-shadow 0.2s;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 
-  &:hover {
-    background-color: #cc0000;
-    box-shadow: 0 4px 14px rgba(200, 20, 20, 0.45);
+  &:hover:not(:disabled) {
+    border-color: #e46b6b;
+    background: linear-gradient(180deg, #ee5c5c, #da242d 42%, #a31920);
+    box-shadow:
+      0 3px 0 #55090e,
+      0 6px 12px rgba(135, 30, 34, 0.45),
+      inset 0 1px 2px rgba(255, 255, 255, 0.4);
   }
 
-  &--disabled {
-    background-color: #444;
-    cursor: not-allowed;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 #55090e,
+      0 2px 5px rgba(0, 0, 0, 0.4);
+  }
 
-    &:hover {
-      background-color: #444;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
+  &:focus-visible {
+    outline: 2px solid #bcbcbc;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: #484848;
+    background: linear-gradient(180deg, #414141, #252525);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    cursor: not-allowed;
   }
 }
 
-.button__tooltip {
+.trailer-button__play {
+  display: grid;
+  place-items: center;
+
+  app-icon {
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+  }
+}
+
+.trailer-button:disabled .trailer-button__play {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-ticket,
+  .trailer-button {
+    transition: none;
+  }
+}
+
+.trailer-button__tooltip {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
@@ -367,7 +381,9 @@ $background-color: rgba(69, 78, 83, 0.6);
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s, visibility 0.2s;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
   pointer-events: none;
   z-index: 10;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
@@ -383,7 +399,7 @@ $background-color: rgba(69, 78, 83, 0.6);
   }
 }
 
-.button:hover .button__tooltip {
+.trailer-button:hover .trailer-button__tooltip {
   opacity: 1;
   visibility: visible;
 }
@@ -420,8 +436,12 @@ $background-color: rgba(69, 78, 83, 0.6);
 }
 
 @keyframes trailerIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .trailer-modal__content {
@@ -456,7 +476,9 @@ $background-color: rgba(69, 78, 83, 0.6);
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-  transition: background 0.2s, box-shadow 0.2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     background: rgba(255, 255, 255, 0.3);
@@ -498,13 +520,11 @@ $background-color: rgba(69, 78, 83, 0.6);
 }
 
 .movieCard--visible {
-  animation: cardIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: cardIn 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .fade-item {
-  opacity: 0;
-  animation: itemIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  animation-delay: calc(0.12s + var(--i, 0) * 0.09s);
+  animation: itemIn 0.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

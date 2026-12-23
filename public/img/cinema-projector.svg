@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="450" viewBox="0 0 360 450" fill="none">
+  <defs>
+    <linearGradient id="beam" x1="12" y1="185" x2="117" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8A76A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#C8A76A" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="96" y1="40" x2="300" y2="412" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0BE78"/>
+      <stop offset=".55" stop-color="#B18B4B"/>
+      <stop offset="1" stop-color="#765D3B"/>
+    </linearGradient>
+    <linearGradient id="housing" x1="160" y1="130" x2="283" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8A76A" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8B6D42" stop-opacity=".025"/>
+    </linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V6" stroke="#C8A76A" stroke-width=".65" opacity=".32"/>
+    </pattern>
+    <g id="reel">
+      <circle r="55" fill="url(#housing)" stroke-width="1.8"/>
+      <circle r="49.5" stroke-width=".8"/>
+      <circle r="44" stroke-width=".65" stroke-dasharray="2 4" opacity=".7"/>
+      <g fill="url(#hatch)" stroke-width="1.35">
+        <path id="spoke" d="M-8-16C-13-22-17-32-12-38C-8-42 8-42 12-38C17-32 13-22 8-16C4-13-4-13-8-16Z"/>
+        <use href="#spoke" transform="rotate(72)"/>
+        <use href="#spoke" transform="rotate(144)"/>
+        <use href="#spoke" transform="rotate(216)"/>
+        <use href="#spoke" transform="rotate(288)"/>
+      </g>
+      <circle r="10.5" stroke-width="1.4"/>
+      <circle r="5" fill="#C8A76A" fill-opacity=".2" stroke-width="1.1"/>
+      <path d="M-3 0H3M0-3V3" stroke-width=".8"/>
+      <path d="M-38-38A54 54 0 0 1 23-49M23 49A54 54 0 0 1-43 32" stroke-width="2.5" opacity=".55"/>
+    </g>
+  </defs>
+
+  <!-- Projected light and the geometric frame of an old cinema poster. -->
+  <path d="M113 171L12 112V257L113 197Z" fill="url(#beam)"/>
+  <g stroke="#B18B4B" stroke-width=".8" opacity=".28">
+    <path d="M113 171L20 117M113 179L35 158M113 187H12M113 194L30 218M113 197L20 250"/>
+    <path d="M63 87V58H110M286 33H329V77M329 290V344H291M113 419H63V376"/>
+    <path d="M69 80V65H90M309 40H322V61M322 315V337H302M70 390V412H92"/>
+    <circle cx="194" cy="202" r="146" stroke-dasharray="1 7"/>
+    <path d="M314 115V136M303.5 125.5H324.5M58 287V303M50 295H66"/>
+    <path d="M314 121L318.5 125.5 314 130 309.5 125.5ZM58 291L62 295 58 299 54 295Z" fill="#B18B4B" fill-opacity=".24"/>
+  </g>
+
+  <g stroke="url(#brass)" stroke-linecap="round" stroke-linejoin="round" opacity=".64">
+    <!-- Film reels and the exposed belt linking the two spindles. -->
+    <path d="M159 61C192 36 230 27 267 32M185 160C216 149 243 141 266 136" stroke-width="1.1" opacity=".6"/>
+    <use href="#reel" transform="translate(162 105) rotate(-15) scale(.83)"/>
+    <use href="#reel" transform="translate(252 84) rotate(13)"/>
+    <path d="M153 150V164H177V149M239 139V164H263V139" stroke-width="1.5" fill="url(#housing)"/>
+    <path d="M166 150V164M251 140V164" stroke-width=".7"/>
+
+    <!-- Lens assembly and ribbed focusing collar. -->
+    <path d="M137 176H122V166H106V203H122V193H137Z" fill="url(#housing)" stroke-width="1.6"/>
+    <path d="M106 168H98V201H106M98 174H91V195H98" fill="url(#housing)" stroke-width="1.4"/>
+    <path d="M112 170V199M117 170V199M126 178V191M131 178V191" stroke-width=".9"/>
+    <ellipse cx="91" cy="184.5" rx="3.5" ry="10.5" fill="#C8A76A" fill-opacity=".16" stroke-width="1.1"/>
+
+    <!-- Machined projector housing and engraved control panel. -->
+    <path d="M147 159H280Q293 159 293 172V243Q293 256 280 256H147Q135 256 135 243V172Q135 159 147 159Z" fill="url(#housing)" stroke-width="1.9"/>
+    <rect x="142" y="166" width="144" height="82" rx="7" stroke-width=".75"/>
+    <path d="M140 178H288M140 235H288" stroke-width=".75" opacity=".8"/>
+    <rect x="151" y="185" width="60" height="42" rx="4" stroke-width="1.2"/>
+    <rect x="156" y="190" width="50" height="32" rx="2" fill="url(#hatch)" stroke-width=".65"/>
+    <path d="M164 196H197M164 201H197M164 206H197M164 211H197M164 216H184" stroke-width=".85"/>
+    <circle cx="260" cy="199" r="15" stroke-width="1.1"/>
+    <circle cx="260" cy="199" r="10" stroke-dasharray="1 3" stroke-width=".8"/>
+    <path d="M260 190V199L267 203" stroke-width="1.4"/>
+    <circle cx="228" cy="194" r="3" fill="#C8A76A" fill-opacity=".3"/>
+    <circle cx="228" cy="207" r="3"/>
+    <path d="M247 224H272M250 220H269M147 241H160M268 241H281" stroke-width=".8"/>
+    <path d="M293 182H303Q307 182 307 186V228Q307 232 303 232H293" stroke-width="1.5" fill="url(#housing)"/>
+    <path d="M299 188V226" stroke-width="1.1"/>
+    <path d="M152 170H172M277 170H281" stroke-width="2.2" opacity=".6"/>
+
+    <!-- Tripod, locking knob and articulated braces. -->
+    <path d="M157 257H270L265 268H162Z" fill="url(#housing)" stroke-width="1.45"/>
+    <rect x="192" y="268" width="45" height="18" rx="4" fill="url(#housing)" stroke-width="1.4"/>
+    <path d="M200 286H229L225 303H204Z" stroke-width="1.35"/>
+    <circle cx="214.5" cy="277" r="4" stroke-width=".9"/>
+    <path d="M204 302H225V369H204Z" fill="url(#hatch)" stroke-width="1.2"/>
+    <path d="M202 293L135 405L145 409L212 306M227 293L291 405L281 409L217 306" stroke-width="1.8" fill="url(#housing)"/>
+    <path d="M207 345L172 343L151 384M222 345L257 343L279 384M211 369L206 418H224L218 369" stroke-width="1.25"/>
+    <path d="M132 405H148V411H128ZM279 405H295L299 411H279ZM205 418H225V424H205Z" fill="url(#housing)" stroke-width="1.25"/>
+    <path d="M140 404L205 301M285 404L225 301M210 309V367" stroke-width=".65" opacity=".8"/>
+  </g>
+
+  <g stroke="#B18B4B" stroke-width=".8" opacity=".25">
+    <path d="M112 426H315M149 432H279"/>
+    <path d="M119 426L123 422M302 426L306 422"/>
+    <circle cx="214" cy="432" r="2" fill="#B18B4B"/>
+  </g>
+</svg>

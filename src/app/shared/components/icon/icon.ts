@@ -5,6 +5,7 @@ export type IconName =
   | 'users'
   | 'comments'
   | 'images'
+  | 'arrow-left'
   | 'chevron-left'
   | 'chevron-right'
   | 'close'

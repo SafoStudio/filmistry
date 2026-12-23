@@ -6,7 +6,7 @@
       <app-page-curl (close)="closeDetail()" />
 
       <div class="person__columns">
-        <div class="person__left" #leftCol>
+        <div class="person__left" [class.person__left--no-photo]="!p.profileUrl" #leftCol>
           @if (p.profileUrl) {
             <div class="person__photo-box">
               <img class="person__photo" [src]="p.profileUrl" [alt]="p.name" />

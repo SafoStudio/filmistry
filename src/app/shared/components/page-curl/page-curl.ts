@@ -1,13 +1,13 @@
-import { Component, input, output } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { Icon } from '../icon/icon';
+import { TicketFrame } from '../ticket-frame/ticket-frame';
 
 @Component({
   selector: 'app-page-curl',
-  imports: [Icon],
+  imports: [Icon, TicketFrame],
   templateUrl: './page-curl.html',
   styleUrl: './page-curl.scss',
 })
 export class PageCurl {
-  closing = input<boolean>(false);
   close = output<void>();
 }
